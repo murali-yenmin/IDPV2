@@ -10,7 +10,7 @@ class OCREngine:
         """
         # Note: PaddleOCR supports multiple languages by passing a list or a single string.
         # For multi-language support, we can use 'multilingual' or specific language codes.
-        self.ocr = PaddleOCR(use_angle_cls=True, lang=lang, use_gpu=use_gpu, show_log=False)
+        self.ocr = PaddleOCR(lang=lang)
 
     def extract_text(self, image_path: str):
         """
@@ -20,24 +20,30 @@ class OCREngine:
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found at {image_path}")
 
-        result = self.ocr.ocr(image_path, cls=True)
-        
-        # result is a list of lists (one for each page/image)
-        # Each item in the inner list is [[box], (text, confidence)]
+        result = self.ocr.ocr(image_path)
         
         extracted_data = []
         if result and result[0]:
             for line in result[0]:
-                box = line[0]
-                text, confidence = line[1]
-                
-                # box is [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
-                extracted_data.append({
-                    "text": text,
-                    "confidence": float(confidence),
-                    "bbox": box
-                })
-        
+                try:
+                    box = line[0]
+                    # Defensive check for text and confidence unpacking
+                    content = line[1]
+                    if isinstance(content, (list, tuple)) and len(content) >= 2:
+                        text, confidence = content[0], content[1]
+                    elif isinstance(content, (list, tuple)) and len(content) == 1:
+                        text, confidence = content[0], 0.0
+                    else:
+                        text, confidence = content, 0.0
+                        
+                    extracted_data.append({
+                        "text": text,
+                        "confidence": float(confidence),
+                        "bbox": box
+                    })
+                except Exception as e:
+                    print(f"Caught unexpected error: {e}")
+                    return None
         return extracted_data
 
 if __name__ == "__main__":

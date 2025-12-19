@@ -1,21 +1,21 @@
-# Use an official Python runtime as a parent image
-FROM python:3.10-slim
+# Use a standard Python image
+FROM python:3.10-slim-bullseye
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
 # Install system dependencies for OpenCV and PaddleOCR
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update --fix-missing
+RUN apt-get install -y --no-install-recommends \
     build-essential \
     libgl1-mesa-glx \
     libglib2.0-0 \
     libsm6 \
     libxext6 \
     libxrender-dev \
-    libgomp1 \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    libgomp1
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Set the working directory in the container
 WORKDIR /app

@@ -1,0 +1,19 @@
+{
+    "ACME CORP": {
+        "invoice_number_patterns": [
+            "INV-[0-9]{4}-[0-9]{3}"
+        ],
+        "date_format": "%Y-%m-%d",
+        "forced_anchors": {
+            "invoice_number": "Invoice No"
+        }
+    },
+    "HINDI_TRADERS": {
+        "invoice_number_patterns": [
+            "HI-[0-9]{3}-[0-9]{2}"
+        ],
+        "extraction_overrides": {
+            "vendor": "हिन्दी ट्रेडर्स"
+        }
+    }
+}

@@ -1,26 +1,21 @@
-# Stage 1: Build the React application
-FROM node:18-slim AS build
+# Simple single-stage build for debugging
+FROM node:22
 
 WORKDIR /app
 
-# Copy package files and install dependencies
-COPY package*.json ./
+# Copy package files
+COPY package.json package-lock.json* ./
+
+# Install dependencies (ignoring local node_modules via .dockerignore)
 RUN npm install
 
-# Copy source files and build
+# Copy source
 COPY . .
+
+# Build
 RUN npm run build
 
-# Stage 2: Serve the application using Nginx
-FROM nginx:stable-alpine
+# Serve via vite preview (port 4173 by default)
+EXPOSE 4173
 
-# Copy the build output to Nginx's html directory
-COPY --from=build /app/dist /usr/share/nginx/html
-
-# Copy a custom Nginx configuration if needed (optional)
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Expose port 80
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0"]

@@ -11,3 +11,5 @@ python-magic; platform_system != 'Windows'
 python-magic-bin; platform_system == 'Windows'
 pillow
 numpy
+httpx
+pytest

@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+env
+.git
+.gitignore
+README.md
+Dockerfile
+docker-compose.yml
+*.json
+!requirements.txt

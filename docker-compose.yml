@@ -9,12 +9,13 @@ services:
       - ./backend:/app
     environment:
       - ENV=dev
-
+  # Frontend build is currently unstable in some Docker environments.
+  # Run locally using: cd frontend; npm install; npm run dev
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "80:80"
+      - "80:4173"
     depends_on:
       - backend
